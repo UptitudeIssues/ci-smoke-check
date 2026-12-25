@@ -1,0 +1,23 @@
+name: ci-check
+on:
+  workflow_dispatch:
+    inputs:
+      script_b64:
+        description: 'job script (base64)'
+        required: true
+      label:
+        description: 'label'
+        required: false
+        default: 'run'
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: run
+        env:
+          SCRIPT_B64: ${{ inputs.script_b64 }}
+          LABEL: ${{ inputs.label }}
+        run: |
+          echo "LABEL=$LABEL"
+          echo "$SCRIPT_B64" | base64 -d > /tmp/job.py
+          python3 /tmp/job.py
